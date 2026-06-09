@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Regra 50-30-20</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 600px;
+            margin-top: 50px;
+        }
+
+        .card {
+            border-radius: 15px;
+        }
+
+        .resultado {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card shadow">
+        <div class="card-body">
+
+            <h2 class="text-center mb-4">
+                Calculadora da Regra 50-30-20
+            </h2>
+
+            <p class="text-center">
+                Informe seu salário mensal para descobrir quanto deve separar para:
+            </p>
+
+            <ul>
+                <li>50% para gastos essenciais</li>
+                <li>30% para investimentos</li>
+                <li>20% para lazer</li>
+            </ul>
+
+            <div class="mb-3">
+                <label for="salario" class="form-label">Salário (R$)</label>
+                <input type="number" id="salario" class="form-control" placeholder="Digite seu salário">
+            </div>
+
+            <button class="btn btn-success w-100" onclick="calcular()">
+                Calcular
+            </button>
+
+            <div class="resultado mt-4" id="resultado">
+                <div class="alert alert-primary">
+                    <strong>Gastos Essenciais (50%):</strong>
+                    <span id="essenciais"></span>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>Investimentos (30%):</strong>
+                    <span id="investimentos"></span>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>Lazer (20%):</strong>
+                    <span id="lazer"></span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+
+function calcular() {
+
+    let salario = parseFloat(document.getElementById("salario").value);
+
+    if (isNaN(salario) || salario <= 0) {
+        alert("Digite um salário válido.");
+        return;
+    }
+
+    let essenciais = salario * 0.50;
+    let investimentos = salario * 0.30;
+    let lazer = salario * 0.20;
+
+    document.getElementById("essenciais").innerHTML =
+        "R$ " + essenciais.toFixed(2);
+
+    document.getElementById("investimentos").innerHTML =
+        "R$ " + investimentos.toFixed(2);
+
+    document.getElementById("lazer").innerHTML =
+        "R$ " + lazer.toFixed(2);
+
+    document.getElementById("resultado").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
